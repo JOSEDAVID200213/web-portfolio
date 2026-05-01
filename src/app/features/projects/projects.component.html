@@ -1,0 +1,43 @@
+<section id="projects">
+  <div class="section-container">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h2 class="section-title">
+        Featured <span class="gradient-text">Projects</span>
+      </h2>
+      <p class="section-subtitle mx-auto mt-4">
+        A curated selection of projects showcasing my expertise in AI, full-stack development, and data engineering.
+      </p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
+      @for (cat of portfolio.categories(); track cat.id) {
+        <button
+          (click)="portfolio.setCategory(cat.id)"
+          class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300"
+          [class]="portfolio.selectedCategory() === cat.id
+            ? 'bg-primary-600 text-white shadow-lg shadow-primary-500/25'
+            : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200 dark:hover:bg-surface-700'"
+        >
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (project of portfolio.filteredProjects(); track project.id) {
+        @defer (on viewport) {
+          <app-project-card [project]="project" />
+        } @placeholder {
+          <div class="skeleton aspect-[4/3] rounded-2xl"></div>
+        }
+      } @empty {
+        <div class="col-span-full text-center py-16">
+          <p class="text-surface-500 text-lg">No projects found in this category.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

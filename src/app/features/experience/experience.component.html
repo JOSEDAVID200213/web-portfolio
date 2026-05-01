@@ -1,0 +1,23 @@
+<section id="experience">
+  <div class="section-container">
+    <div class="text-center mb-16">
+      <h2 class="section-title">
+        Work <span class="gradient-text">Experience</span>
+      </h2>
+      <p class="section-subtitle mx-auto mt-4">
+        My professional journey through engineering, research, and development.
+      </p>
+    </div>
+
+    <div class="max-w-3xl mx-auto">
+      @for (exp of portfolio.experiences(); track exp.id; let i = $index; let first = $first; let last = $last) {
+        <app-timeline-item
+          [experience]="exp"
+          [index]="i"
+          [isFirst]="first"
+          [isLast]="last"
+        />
+      }
+    </div>
+  </div>
+</section>
